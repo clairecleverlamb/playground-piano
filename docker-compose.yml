@@ -1,0 +1,20 @@
+# Playground Piano — Local development & production preview
+# Usage:
+#   docker compose up              # dev server at http://localhost:5173
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up  # production build
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: development
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/app
+      - /app/node_modules  # prevent host node_modules from overwriting container
+    environment:
+      - NODE_ENV=development
+    stdin_open: true
+    tty: true

@@ -1,0 +1,13 @@
+# Production override: build and serve with nginx
+# Run: docker compose -f docker-compose.yml -f docker-compose.prod.yml up --build
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    ports:
+      - "8080:80"
+    profiles:
+      - production
