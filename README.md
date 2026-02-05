@@ -118,7 +118,3 @@ playground-piano/
 3. Open a pull request against `main`.
 
 ---
-
-## License
-
-MIT (or your chosen license).
